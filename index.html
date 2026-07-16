@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velho Ntoya - Jogo da Velha com IA</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      
+      <!-- Top Sound/Control Bar -->
+      <header class="top-controls" style="gap: 8px;">
+        <button id="creator-toggle" class="icon-btn" title="Sobre o Criador">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        </button>
+        <button id="sound-toggle" class="icon-btn" title="Desativar Sons">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Main Logo / Header -->
+      <div class="header">
+        <div class="logo-container">
+          <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Glowing Grid Concept -->
+            <line x1="38" y1="12" x2="38" y2="88" stroke="#0070f3" stroke-width="6" stroke-linecap="round" />
+            <line x1="62" y1="12" x2="62" y2="88" stroke="#0070f3" stroke-width="6" stroke-linecap="round" />
+            <line x1="12" y1="38" x2="88" y2="38" stroke="#0070f3" stroke-width="6" stroke-linecap="round" />
+            <line x1="12" y1="62" x2="88" y2="62" stroke="#0070f3" stroke-width="6" stroke-linecap="round" />
+            <!-- Draw animated pieces on background -->
+            <path d="M18,18 L32,32 M32,18 L18,32" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="7" stroke="#ffffff" stroke-width="5" fill="none" />
+            <path d="M68,68 L82,82 M82,68 L68,82" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h1 class="main-title">Velho Ntoya</h1>
+        <p class="description">Desafie a inteligência do Velho Ntoya.</p>
+      </div>
+
+      <!-- SCREEN 1: MENU PRINCIPAL (START SCREEN) -->
+      <main id="menu-screen" class="screen active">
+        <!-- Section Dificuldade -->
+        <div class="selection-group">
+          <h2 class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Escolher Dificuldade
+          </h2>
+          <div class="difficulty-row">
+            <button class="diff-btn" data-difficulty="easy">Fácil</button>
+            <button class="diff-btn selected" data-difficulty="medium">Médio</button>
+            <button class="diff-btn" data-difficulty="hard">Difícil</button>
+          </div>
+        </div>
+
+        <!-- Section Símbolo -->
+        <div class="selection-group">
+          <h2 class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+            Escolher Símbolo
+          </h2>
+          <div class="symbol-row">
+            <button class="symbol-btn selected" data-symbol="X">
+              <svg viewBox="0 0 100 100">
+                <path d="M25,25 L75,75 M75,25 L25,75" stroke="#00f0ff" stroke-width="12" stroke-linecap="round" fill="none" />
+              </svg>
+              <span>Jogar de X</span>
+            </button>
+            <button class="symbol-btn" data-symbol="O">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="28" stroke="#ffffff" stroke-width="12" fill="none" />
+              </svg>
+              <span>Jogar de O</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Iniciar Button -->
+        <button id="start-btn" class="primary-btn">Iniciar Jogo</button>
+
+        <!-- Stats Card -->
+        <section class="menu-stats-card">
+          <h2 class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            Histórico de Partidas
+          </h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span id="stat-played" class="stat-val">0</span>
+              <span class="stat-label">Jogadas</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-wins" class="stat-val" style="color: #34d399;">0</span>
+              <span class="stat-label">Vitórias</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-draws" class="stat-val" style="color: #cbd5e1;">0</span>
+              <span class="stat-label">Empates</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-losses" class="stat-val" style="color: #f87171;">0</span>
+              <span class="stat-label">Derrotas</span>
+            </div>
+          </div>
+          <button id="clear-stats-btn" class="clear-stats-btn">Zerar Placar</button>
+        </section>
+
+        <!-- Creator Link Footer -->
+        <div id="footer-creator-link" class="creator-footer-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          Criado por Filipe Ntoya
+        </div>
+      </main>
+
+      <!-- SCREEN 2: ACTIVE GAMEPLAY SCREEN -->
+      <main id="game-screen" class="screen">
+        <!-- Game Stats and Scoreboard -->
+        <div class="game-info-bar">
+          <div id="player-card" class="player-card active">
+            <span class="player-avatar">Você</span>
+            <div id="p1-symbol-wrapper" class="player-symbol"></div>
+          </div>
+
+          <div class="game-score-center">
+            <div class="score-display">
+              <span id="placar-wins" style="color: #34d399;">0</span><span style="color: var(--text-gray); font-size: 1.1rem; font-weight: 300; margin: 0 4px;">-</span><span id="placar-draws" style="color: #cbd5e1;">0</span><span style="color: var(--text-gray); font-size: 1.1rem; font-weight: 300; margin: 0 4px;">-</span><span id="placar-losses" style="color: #f87171;">0</span>
+            </div>
+            <span id="difficulty-badge" class="level-badge medium">Médio</span>
+          </div>
+
+          <div id="ai-card" class="player-card">
+            <span class="player-avatar">V. Ntoya</span>
+            <div id="p2-symbol-wrapper" class="player-symbol"></div>
+          </div>
+        </div>
+
+        <!-- AI Status Indicator -->
+        <div id="ai-status" class="ai-status hidden">
+          <span>Velho Ntoya pensando</span>
+          <div class="thinking-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Tic Tac Toe Board -->
+        <div class="board-outer">
+          <!-- The Glowing line overlay that appears on success -->
+          <div id="winning-line" class="winning-line"></div>
+          
+          <div class="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- SCREEN 3: RESULT OVERLAY MODAL -->
+      <div id="result-overlay" class="overlay">
+        <section class="result-modal">
+          <span id="result-emoji" class="result-emoji">🏆</span>
+          <h2 id="result-title" class="result-title">Você venceu!</h2>
+          <p id="result-text" class="result-text">Fantástico! Você conseguiu derrotar a inteligência do Velho Ntoya.</p>
+          <div class="modal-actions">
+            <button id="play-again-btn" class="primary-btn">Jogar Novamente</button>
+            <button id="back-menu-btn" class="secondary-btn">Voltar ao Menu</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- SCREEN 4: CREATOR PROFILE OVERLAY MODAL -->
+      <div id="creator-overlay" class="overlay">
+        <section class="result-modal creator-modal">
+          <h2 class="creator-name">Filipe Dikinda Francisco Ntoya</h2>
+          <p class="creator-title">Criador do Jogo</p>
+          <div class="creator-details">
+            <div class="detail-item">
+              <span class="detail-label">Nascimento</span>
+              <span class="detail-value">23 de Março de 2006</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Naturalidade</span>
+              <span class="detail-value">Luanda, Cacuaco</span>
+            </div>
+          </div>
+          <p class="creator-bio">
+            Filipe é o desenvolvedor deste jogo, tendo desenhado sua moderna interface e programado os três níveis de IA do Velho Ntoya.
+          </p>
+          <button id="close-creator-btn" class="primary-btn" style="margin-top: 1.5rem;">Voltar ao Jogo</button>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- Main Game Script -->
+    <script type="module" src="/src/script.js"></script>
+  </body>
+</html>

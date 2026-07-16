@@ -1,0 +1,6 @@
+{
+  "name": "Velho Ntoya",
+  "description": "Desafie a inteligência do Velho Ntoya neste moderno e elegante jogo da velha com inteligência artificial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
